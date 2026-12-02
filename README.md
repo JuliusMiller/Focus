@@ -45,11 +45,6 @@ While the app runs on your computer, your phone can use it too, as long as both 
 1. Start the app with `npm run dev:phone` instead of `npm run dev`.
 2. The terminal shows a line like `Network: http://192.168.1.23:5173/`. Open that address in your phone's browser. You can add it to the home screen like an app.
 
-If the page doesn't load:
-
-- Your computer's firewall must let Node.js accept connections. Windows asks the first time; you can change it later under *Windows Security → Firewall & network protection → Allow an app through firewall*.
-- A VPN can hide your computer from the local network. In NordVPN, for example, that's the "Invisibility on LAN" setting.
-
 <img src="docs/screenshots/phone.png" alt="The app on a phone: today's tasks with the tab bar at the bottom" width="300">
 
 There's no login, so while `dev:phone` runs, anyone on the same Wi-Fi can open the app. Use it at home, not on public Wi-Fi (see [Security](#security)). Dragging tasks needs a mouse; on the phone, open a task and change its date instead.
