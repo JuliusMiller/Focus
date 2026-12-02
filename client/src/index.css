@@ -1,0 +1,126 @@
+/* Design tokens: every colour in the app comes from here, so the theme changes in one place.
+   Text colours are checked against the surfaces (WCAG AA); goal colours live in colors.ts. */
+:root {
+  color-scheme: dark;              /* native controls (date picker, menus, scrollbars) render dark */
+
+  /* Surfaces, darkest first */
+  --bg: #0b1220;                   /* page */
+  --surface: #111a2c;              /* cards, day columns */
+  --surface-2: #16213a;            /* on top of cards: task cards, inputs, windows */
+  --surface-3: #1c2945;            /* hover */
+  --line: #1f2b45;                 /* hairline borders */
+  --line-strong: #2b3a5c;          /* dashed add bars, control borders */
+
+  /* Text */
+  --text: #e7ecf6;
+  --text-2: #a3afc7;               /* secondary: labels, values next to marks */
+  --text-3: #7c8aa6;               /* hints, placeholders */
+
+  /* Accent (light blue): main buttons, today, highlighted numbers */
+  --accent: #7cb4ff;
+  --accent-hover: #9dc6ff;
+  --accent-ink: #0b1220;           /* text on an accent background */
+  --accent-soft: rgba(124, 180, 255, 0.14);
+
+  /* Status */
+  --good: #53c556;
+  --danger: #f08080;
+
+  /* Charts */
+  --chart-muted: #5a6f9a;          /* bars that are context, not the point (3:1 on cards) */
+
+  --nav-height: 60px;
+  --tabbar: 0px;                   /* height of the bottom tab bar: only on phones */
+  --radius: 14px;
+  --radius-sm: 9px;
+  --shadow: 0 18px 50px rgba(2, 6, 16, 0.55);
+
+  font-family: "Inter Variable", system-ui, "Segoe UI", sans-serif;
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-weight: 500; }
+button { cursor: pointer; font: inherit; color: inherit; }
+input, select, textarea { font: inherit; color: inherit; }
+button:disabled { cursor: not-allowed; opacity: 0.5; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+::selection { background: rgba(124, 180, 255, 0.35); }
+* { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+
+/* --- Buttons --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.95rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  font-size: 0.88rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.btn:hover:not(:disabled) { background: var(--surface-3); }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn-ghost { background: transparent; border-color: transparent; color: var(--text-2); }
+.btn-ghost:hover:not(:disabled) { background: var(--surface-2); color: var(--text); }
+.btn-danger, .btn-danger:hover:not(:disabled) { color: var(--danger); }
+.btn-large { padding: 0.75rem 1.4rem; font-size: 0.98rem; }
+.btn.small { padding: 0.3rem 0.6rem; font-size: 0.8rem; }
+
+.icon-btn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-2);
+}
+.icon-btn:hover { background: var(--surface-2); color: var(--text); }
+.icon-btn.on { color: var(--accent); border-color: rgba(124, 180, 255, 0.45); background: var(--accent-soft); }
+.icon-btn.plain { border-color: transparent; }
+
+/* --- Form fields --- */
+.input {
+  min-width: 0;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+.input:focus { outline: none; border-color: var(--accent); }
+.input.full { width: 100%; }
+select.input { cursor: pointer; }
+input[type="checkbox"] { accent-color: var(--accent); width: 15px; height: 15px; margin: 0; }
+
+/* --- Text --- */
+.label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.muted { color: var(--text-2); }
+.small { font-size: 0.82rem; }
+.hint { margin-top: 0.6rem; color: var(--text-3); font-size: 0.85rem; }
+.empty { color: var(--text-3); font-size: 0.9rem; }
+.error { color: var(--danger); margin: 0.75rem 0; }
+.error.small { font-size: 0.8rem; margin: 0.4rem 0 0; }
+.spacer { flex: 1; }
+.dot { width: 8px; height: 8px; border-radius: 50%; flex: none; display: inline-block; }
+.dot.empty { border: 1.5px solid var(--text-3); }

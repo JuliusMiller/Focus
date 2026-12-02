@@ -1,0 +1,88 @@
+/* Plan: the page fills the window, the board scrolls sideways.
+   dvh = the height that is really visible on a phone (without the browser bars). */
+.plan {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - var(--nav-height) - var(--tabbar));
+  height: calc(100dvh - var(--nav-height) - var(--tabbar));
+}
+.plan-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 0.6rem;
+  padding: clamp(1rem, 2.5vw, 1.75rem) clamp(1rem, 2vw, 1.5rem) 1.25rem;
+}
+.plan-title { margin-right: 0.25rem; font-size: clamp(1.4rem, 1.1rem + 1vw, 1.75rem); font-weight: 500; letter-spacing: -0.01em; }
+.plan-tools { display: flex; align-items: center; gap: 0.6rem; margin-left: auto; }
+.plan-month { margin-right: 0.5rem; color: var(--text-2); font-size: 1rem; white-space: nowrap; }
+.plan-error { margin: 0 1.5rem 0.75rem; }
+
+.board {
+  position: relative;                 /* columns measure their offsetLeft from here */
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 12px;
+  padding: 0 clamp(1rem, 2vw, 1.5rem) 1.5rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Wider columns on big screens, at least 240px on small ones */
+.day-column {
+  flex: 0 0 clamp(240px, 18vw, 300px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  min-height: 0;
+  padding: 0.85rem 0.7rem 0.4rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+/* The column a card is being dragged over */
+.day-column:has(.drop-target) { border-style: dashed; border-color: var(--line-strong); background: var(--surface-2); }
+
+.day-head { display: flex; align-items: baseline; gap: 0.45rem; padding: 0 0.2rem 0.6rem; border-bottom: 2px solid var(--line); }
+.day-name { color: var(--text-2); font-weight: 600; }
+.day-number { color: var(--text-3); }
+.day-column.today .day-head { border-bottom-color: var(--accent); }
+.day-column.today .day-name { color: var(--text); }
+.day-column.today .day-number { color: var(--accent); font-weight: 600; }
+.day-column.past .day-head { opacity: 0.55; }
+
+/* The cards area fills the rest of the column and scrolls on its own */
+.day-body { flex: 1; min-height: 0; overflow-y: auto; margin: 0 -0.3rem; padding: 0 0.3rem 0.75rem; }
+.day-column .task-card { padding-top: 0.6rem; padding-bottom: 0.6rem; }
+.day-column .task-title { font-size: 0.92rem; }
+
+.other-group { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.6rem; }
+.other-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  align-self: flex-start;
+  padding: 0.25rem 0.35rem;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: var(--text-3);
+  font-size: 0.84rem;
+}
+.other-toggle:hover { color: var(--text); background: var(--surface-2); }
+.other-toggle .count { margin-left: 0.2rem; }
+.chevron { transition: transform 0.15s; }
+.chevron.open { transform: rotate(90deg); }
+
+@media (max-width: 600px) {
+  /* Phones: one day fills the screen, swipe to the next one */
+  .board { scroll-snap-type: x mandatory; scroll-padding-left: 1rem; }
+  .day-column { flex-basis: min(320px, 84vw); scroll-snap-align: start; }
+}
+
+@media (max-width: 700px) {
+  .plan-tools { margin-left: 0; width: 100%; }
+  .plan-tools .btn-label { display: none; }   /* "Recurring tasks" → just the icon */
+  .plan-month { margin-right: auto; }
+}

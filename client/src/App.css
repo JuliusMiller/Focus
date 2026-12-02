@@ -1,0 +1,577 @@
+/* ================= App shell ================= */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  height: var(--nav-height);
+  padding: 0 clamp(0.75rem, 2vw, 1.5rem);
+  background: rgba(11, 18, 32, 0.88);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-brand { display: grid; place-items: center; margin-right: 0.9rem; color: var(--accent); }
+.nav-links { display: flex; align-items: center; gap: 0.2rem; }
+.nav-link {
+  display: flex;
+  align-items: center;
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--radius-sm);
+  color: var(--text-2);
+  text-decoration: none;
+  font-size: 0.94rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.nav-link:hover { color: var(--text); }
+.nav-link.active { color: var(--text); background: var(--surface-2); }   /* NavLink adds .active */
+.nav-link svg { display: none; }   /* the icons are for the phone tab bar */
+
+/* Running timer, on every page */
+.nav-timer {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+  max-width: 340px;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+.nav-timer-time { font-variant-numeric: tabular-nums; }
+.nav-timer-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-2); }
+.pulse { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: 0.3; } }
+@media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
+
+/* ================= Page layout ================= */
+.page { max-width: 1000px; margin: 0 auto; padding: clamp(1.5rem, 3vw, 2.75rem) clamp(1rem, 3vw, 2rem) 5rem; }
+.page.wide { max-width: 1260px; }   /* Goals and Review use the room on big screens */
+.page-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem 1.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
+.page-title { font-size: clamp(1.8rem, 1.3rem + 1.5vw, 2.3rem); font-weight: 400; letter-spacing: -0.015em; line-height: 1.15; }
+.page-sub { margin-top: 0.4rem; color: var(--text-2); font-size: 0.95rem; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+
+/* Home: header with hours today and this week */
+.home-head { align-items: center; }
+.today-stats { display: flex; align-items: center; gap: 1.25rem; }
+.today-hours { color: var(--text-3); font-size: 0.85rem; white-space: nowrap; }
+.today-number { color: var(--text); font-size: 1.55rem; font-weight: 500; margin-right: 0.15rem; }
+.week-meter { display: flex; flex-direction: column; gap: 0.35rem; min-width: 160px; }
+.meter { height: 6px; border-radius: 999px; background: var(--accent-soft); overflow: hidden; }
+.meter-fill { height: 100%; border-radius: 999px; background: var(--accent); }
+.meter-caption { color: var(--text-3); font-size: 0.76rem; white-space: nowrap; }
+
+/* Home sections: "GOAL WORK", "OTHER ——— (eye)" */
+.section { margin-top: 2.25rem; }
+.section-head { display: flex; align-items: center; gap: 0.75rem; min-height: 32px; margin-bottom: 0.75rem; }
+.section-head .rule { flex: 1; height: 1px; background: var(--line); }
+
+/* Two or more options side by side (Active / Completed, Icons / Emoji) */
+.segmented { display: flex; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); }
+.segmented button {
+  padding: 0.35rem 0.85rem;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: var(--text-2);
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+.segmented button.on { background: var(--surface-3); color: var(--text); }
+.segmented.full button { flex: 1; }
+
+/* ================= Chips & tick buttons ================= */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0.12rem 0.6rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--text-2);
+  font-size: 0.74rem;
+  white-space: nowrap;
+}
+.chip.outlined { padding: 0.3rem 0.85rem; font-size: 0.84rem; border-color: color-mix(in srgb, var(--goal-color) 55%, transparent); }
+.chip-label { overflow: hidden; text-overflow: ellipsis; }
+
+.check {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1.5px solid color-mix(in srgb, var(--check-color) 70%, transparent);
+  border-radius: 50%;
+  background: transparent;
+  color: transparent;
+}
+.check:hover { color: var(--check-color); border-color: var(--check-color); }
+.check.done { background: var(--check-color); border-color: var(--check-color); color: var(--accent-ink); }
+.check.large { width: 28px; height: 28px; }
+
+/* ================= Task cards ================= */
+.task-zone { display: flex; flex-direction: column; }
+.task-list { display: flex; flex-direction: column; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.section .task-zone { margin-top: 0.6rem; }
+.drop-slot { height: 46px; border: 1.5px dashed var(--accent); border-radius: var(--radius-sm); background: var(--accent-soft); }
+
+.task-card {
+  position: relative;
+  display: flex;
+  gap: 0.35rem;
+  padding: 0.7rem 2rem 0.7rem 0.45rem;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  overflow: hidden;
+}
+/* The goal's colour as a strip on the left edge */
+.task-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--goal-color); }
+.task-card:hover { border-color: var(--line-strong); }
+.task-card.is-done .task-title { text-decoration: line-through; color: var(--text-3); }
+.task-card.is-done { background: var(--surface); }
+.task-card.is-running { border-color: rgba(124, 180, 255, 0.55); }
+.task-card.is-dragging { opacity: 0.35; }
+
+.task-grip { display: grid; place-items: center; width: 16px; color: var(--text-3); opacity: 0; cursor: grab; }
+.task-card:hover .task-grip { opacity: 1; }
+.task-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.task-title { font-size: 0.95rem; font-weight: 500; overflow-wrap: anywhere; }
+.task-meta { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; min-width: 0; }
+.task-repeat { display: grid; color: var(--text-3); }
+.task-time { color: var(--text-2); font-size: 0.86rem; font-variant-numeric: tabular-nums; }
+.task-time.running { color: var(--accent); }
+.play-btn {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-2);
+}
+.play-btn:hover { background: var(--surface-3); color: var(--text); }
+.play-btn.running { color: var(--accent); }
+.task-more {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-3);
+  opacity: 0;
+}
+.task-card:hover .task-more, .task-more:focus-visible { opacity: 1; }
+.task-more:hover { background: var(--surface-3); color: var(--text); }
+
+/* ================= Add bar ("New task…") ================= */
+.quick-add { position: relative; }
+.quick-add-box {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.3rem 0.3rem 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+.quick-add-box:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.quick-add-plus { flex: none; color: var(--text-3); }
+.quick-add input { flex: 1; min-width: 0; padding: 0.5rem 0.2rem; border: none; outline: none; background: none; }
+.quick-add input::placeholder { color: var(--text-3); }
+.goal-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex: none;
+  max-width: 11rem;
+  height: 34px;
+  padding: 0 0.7rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-3);
+  font-size: 0.84rem;
+}
+.goal-btn.chosen { color: var(--text); }
+.goal-btn-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.placement-btn {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-3);
+}
+.goal-btn:hover, .placement-btn:hover { color: var(--text); background: var(--surface-3); }
+.add-btn {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 11px;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.add-btn:hover:not(:disabled) { background: var(--accent-hover); }
+.add-btn:disabled { opacity: 1; background: var(--surface-3); color: var(--text-3); }
+/* In the narrow Plan columns: icons only */
+.quick-add.compact .quick-add-box { gap: 0.1rem; padding-left: 0.6rem; }
+.quick-add.compact .quick-add-plus { display: none; }
+.quick-add.compact .goal-btn { width: 30px; padding: 0; justify-content: center; border: none; }
+.quick-add.compact .placement-btn { width: 28px; }
+.quick-add.compact .add-btn { width: 32px; height: 32px; }
+
+/* The goal list under the add bar */
+.goal-menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 280px;
+  overflow-y: auto;
+  padding: 0.35rem;
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+.goal-option {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  text-align: left;
+  font-size: 0.95rem;
+}
+.goal-option.active { background: var(--surface-3); }
+.goal-option.empty { color: var(--text-3); cursor: default; font-size: 0.86rem; }
+
+/* ================= Filter menu ================= */
+.filter { position: relative; }
+.filter-badge { position: absolute; top: 5px; right: 5px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  width: max-content;
+  min-width: 250px;
+  max-width: min(320px, calc(100vw - 2rem));
+  padding: 0.75rem;
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+}
+.popover.align-right { right: 0; }
+.popover.align-left { left: 0; }
+.popover .label { margin-bottom: 0.35rem; }
+.popover-rule { height: 1px; margin: 0.5rem 0; background: var(--line); }
+.check-row { display: flex; align-items: center; gap: 0.6rem; padding: 0.35rem 0.3rem; border-radius: 6px; cursor: pointer; font-size: 0.9rem; }
+.check-row:hover { background: var(--surface-3); }
+.check-row-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.popover .reset { align-self: flex-start; margin-top: 0.4rem; }
+
+/* ================= Panels (task, goal, recurring tasks) ================= */
+/* A panel slides in from the right; on a phone it is a sheet from the bottom (see the end of the file) */
+.panel-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: flex-end;
+  background: rgba(3, 7, 15, 0.55);
+}
+.panel {
+  display: flex;
+  flex-direction: column;
+  width: min(500px, 100%);
+  height: 100%;
+  background: var(--surface);
+  border-left: 1px solid var(--line-strong);
+  box-shadow: -24px 0 60px rgba(2, 6, 16, 0.5);
+  animation: panel-in 0.18s ease-out;
+}
+@keyframes panel-in { from { transform: translateX(32px); opacity: 0; } }
+@keyframes sheet-in { from { transform: translateY(48px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .panel { animation: none !important; } }
+
+.panel-head { display: flex; align-items: center; gap: 0.75rem; padding: 0.9rem 0.9rem 0.9rem 1.5rem; border-bottom: 1px solid var(--line); }
+.panel-kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+.panel-status { margin-left: auto; display: flex; align-items: center; gap: 0.3rem; color: var(--text-3); font-size: 0.82rem; }
+.panel-body { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 1.25rem; padding: 1.4rem 1.5rem; overflow-y: auto; }
+.panel-body > * { flex-shrink: 0; }   /* nothing gets squeezed (and cut off): the panel scrolls instead */
+.panel-foot { display: flex; align-items: center; gap: 0.5rem; padding: 0.85rem 1.25rem; border-top: 1px solid var(--line); }
+
+/* Task panel */
+.panel-title {
+  width: 100%;
+  min-height: 2.6em;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: none;
+  resize: none;
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.3;
+  field-sizing: content;     /* grows with the text where the browser supports it */
+}
+.panel-title.is-done { text-decoration: line-through; color: var(--text-2); }
+.done-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  align-self: flex-start;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.done-toggle:hover { color: var(--text); border-color: var(--good); }
+.done-toggle.on { border-color: transparent; background: rgba(83, 197, 86, 0.16); color: var(--good); }
+
+/* Property list: Day, Goal, Repeats, Time spent */
+.props { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); overflow: hidden; }
+.prop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 54px;
+  padding: 0.45rem 0.6rem 0.45rem 0.95rem;
+  border-top: 1px solid var(--line);
+}
+.prop:first-child { border-top: none; }
+.prop-name { display: inline-flex; align-items: center; gap: 0.55rem; color: var(--text-2); font-size: 0.9rem; white-space: nowrap; }
+.prop > .input { max-width: 62%; }
+.prop-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  padding: 0.45rem 0.55rem;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: var(--text);
+  font-size: 0.92rem;
+  text-align: right;
+}
+.prop-button:hover:not(:disabled) { background: var(--surface-2); }
+.prop-button:disabled { opacity: 1; cursor: default; }
+.chevron.flipped { transform: rotate(180deg); }
+.select-with-dot { display: inline-flex; align-items: center; gap: 0.5rem; min-width: 0; max-width: 62%; }
+.select-with-dot .input { min-width: 0; max-width: 100%; }
+.sessions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0.6rem 0.95rem 0.85rem;
+  list-style: none;
+  border-top: 1px solid var(--line);
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+}
+.sessions li { display: grid; grid-template-columns: 1fr auto auto; gap: 0.75rem; }
+
+.field-block { display: flex; flex-direction: column; gap: 0.5rem; }
+.field-block.grow { flex: 1 0 auto; }
+.field-label { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--text-2); font-size: 0.9rem; }
+.notes-box { width: 100%; min-height: 150px; resize: vertical; line-height: 1.55; }
+.field-block.grow .notes-box { flex: 1; }
+.notes-box.short { min-height: 96px; }
+
+/* Repeat editor: inside the task panel and the recurring tasks list */
+.repeat-editor { display: flex; flex-direction: column; gap: 0.9rem; padding: 0.95rem; border-top: 1px solid var(--line); background: var(--surface); }
+.preset-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.preset {
+  padding: 0.4rem 0.85rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 0.86rem;
+}
+.preset:hover { color: var(--text); }
+.preset.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.editor-line { display: flex; align-items: center; gap: 0.5rem; color: var(--text-2); }
+.number-input { width: 4.5rem; }
+.day-dots { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.day-dot {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.day-dot:hover { color: var(--text); }
+.day-dot.on { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+.editor-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem 0.75rem; }
+.editor-fields label { display: flex; flex-direction: column; gap: 0.3rem; color: var(--text-3); font-size: 0.8rem; }
+.editor-fields .input { width: 100%; font-size: 0.92rem; }
+.editor-summary { color: var(--text-2); font-size: 0.88rem; }
+.editor-summary.error { margin: 0; }
+.editor-actions { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+
+/* Goal panel: preview card, icons, colours, target */
+.goal-icon { display: grid; place-items: center; color: var(--goal-color); }
+.goal-preview {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--goal-color);
+  border-radius: 12px;
+  background: var(--bg);
+}
+.goal-preview-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--goal-color) 16%, transparent);
+  color: var(--goal-color);
+}
+.goal-preview-text { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+.goal-preview-name { font-size: 1.1rem; font-weight: 600; overflow-wrap: anywhere; }
+.icon-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0.4rem; }
+.icon-choice {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text-2);
+}
+.icon-choice:hover { color: var(--text); border-color: var(--line-strong); }
+.icon-choice.on { border-color: var(--goal-color); background: color-mix(in srgb, var(--goal-color) 16%, transparent); color: var(--goal-color); }
+.swatches { display: flex; flex-wrap: wrap; gap: 10px; }
+.swatch { width: 30px; height: 30px; padding: 0; border: none; border-radius: 50%; }
+.swatch.selected { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text); }
+.stepper { display: flex; align-items: center; gap: 0.4rem; }
+.stepper .input { width: 4.5rem; text-align: center; }
+.icon-btn.danger { color: var(--danger); }
+
+/* Recurring tasks list */
+.recurring-list { display: flex; flex-direction: column; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+.recurring-item { border: 1px solid var(--line); border-radius: 12px; background: var(--bg); overflow: hidden; }
+.recurring-row { display: flex; align-items: center; gap: 0.75rem; padding: 0.7rem 0.6rem 0.7rem 0.9rem; }
+.recurring-icon { display: grid; }
+.recurring-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.15rem; }
+.recurring-title { font-weight: 500; }
+
+/* ================= Touch screens ================= */
+@media (hover: none) {
+  .task-more { opacity: 1; }      /* no hover to reveal it */
+  .task-grip { display: none; }   /* dragging needs a mouse */
+}
+
+/* ================= Smaller windows ================= */
+@media (max-width: 900px) {
+  .nav-timer-title { display: none; }   /* the timer stays, the task name goes */
+}
+@media (max-width: 600px) {
+  /* Phones: the page links move into a tab bar at the bottom of the screen */
+  :root { --tabbar: calc(62px + env(safe-area-inset-bottom)); }
+  body { padding-bottom: var(--tabbar); }
+  /* A blurred bar would pin the tab bar to itself instead of to the screen, so: solid */
+  .nav { backdrop-filter: none; background: var(--bg); }
+  .nav-links {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    height: var(--tabbar);
+    padding: 0.3rem 0.25rem env(safe-area-inset-bottom);
+    background: rgba(11, 18, 32, 0.96);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--line);
+  }
+  .nav-link { flex-direction: column; justify-content: center; gap: 3px; padding: 0.25rem 0; font-size: 0.7rem; }
+  .nav-link svg { display: block; }
+  .nav-link.active { background: none; color: var(--accent); }
+  /* Panels become a sheet that slides up from the bottom */
+  .panel-backdrop { align-items: flex-end; }
+  .panel {
+    width: 100%;
+    height: auto;
+    max-height: 92dvh;
+    border-left: none;
+    border-top: 1px solid var(--line-strong);
+    border-radius: 20px 20px 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    animation-name: sheet-in;
+  }
+  .panel-head { padding-left: 1.1rem; }
+  .panel-body { padding: 1.1rem; }
+  .editor-fields { grid-template-columns: minmax(0, 1fr); }
+  .goal-btn { max-width: 7.5rem; }
+  .today-stats { width: 100%; justify-content: space-between; }
+}

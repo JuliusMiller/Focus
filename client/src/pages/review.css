@@ -1,0 +1,102 @@
+.week-nav { display: flex; align-items: center; gap: 0.3rem; }
+.week-range { min-width: 9rem; text-align: center; font-size: 0.95rem; }
+.week-nav .btn { margin-left: 0.5rem; }
+
+/* One column on half a screen, two on a big one */
+.review-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+@media (min-width: 1200px) {
+  .review-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .review-grid .span-all { grid-column: 1 / -1; }
+}
+
+/* Stat cards */
+.stat-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.stat-card { display: flex; flex-direction: column; gap: 0.5rem; padding: 1.3rem 1.5rem; }
+.stat-card .stat-value { font-size: 2.15rem; font-weight: 500; line-height: 1.1; }
+.stat-value.hero { color: var(--accent); }
+.stat-note { color: var(--text-3); font-size: 0.86rem; }
+
+.chart-card { padding: 1.3rem 1.5rem 1.5rem; }
+.chart-card > h2 { margin-bottom: 1.25rem; }
+
+/* Weekly targets: one ring per goal */
+.rings { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1.75rem 1rem; }
+.ring { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; margin: 0; text-align: center; }
+.ring-svg { width: 120px; height: 120px; }
+.ring-track { fill: none; stroke: var(--goal-color); stroke-opacity: 0.2; stroke-width: 9; }   /* same hue, dimmed */
+.ring-fill { fill: none; stroke: var(--goal-color); stroke-width: 9; stroke-linecap: round; }
+.ring-percent { fill: var(--text); font-size: 19px; font-weight: 500; }
+.ring figcaption { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; }
+.ring-name { display: flex; align-items: center; gap: 0.45rem; font-size: 0.92rem; }
+.ring-numbers { color: var(--text-2); font-size: 0.84rem; }
+.reached { display: flex; align-items: center; gap: 0.25rem; color: var(--good); font-size: 0.8rem; font-weight: 500; }
+
+/* Legend */
+.legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.1rem; margin-bottom: 1rem; }
+.legend-item { display: flex; align-items: center; gap: 0.45rem; color: var(--text-2); font-size: 0.86rem; }
+.legend-swatch { width: 10px; height: 10px; border-radius: 3px; }
+.line-key { width: 16px; height: 2px; border-radius: 1px; background: var(--text); }
+
+/* Time per day: stacked columns */
+.columns { display: flex; height: 230px; }
+.column { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.plot { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; border-bottom: 1px solid var(--line-strong); }
+.column-value { margin-bottom: 6px; color: var(--text-2); font-size: 0.8rem; white-space: nowrap; }
+.stack { width: 24px; display: flex; flex-direction: column-reverse; gap: 2px; }   /* 2px gaps between goals */
+.segment { flex-basis: 0; min-height: 2px; }
+.stack .segment:last-child { border-radius: 4px 4px 0 0; }   /* round only the top of the column */
+.stub { width: 24px; height: 2px; background: var(--line-strong); }
+.column-label { padding-top: 6px; text-align: center; color: var(--text-3); font-size: 0.8rem; }
+.column.today .column-label { color: var(--accent); font-weight: 600; }
+
+/* Time per goal: horizontal bars */
+.bars { display: flex; flex-direction: column; gap: 0.85rem; }
+.bar-row { display: grid; grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr); align-items: center; gap: 1rem; }
+.bar-label { display: flex; align-items: center; gap: 0.5rem; min-width: 0; font-size: 0.92rem; overflow-wrap: anywhere; }
+.bar-track { display: flex; align-items: center; gap: 0.6rem; }
+.bar { height: 10px; min-width: 2px; border-radius: 0 4px 4px 0; }   /* rounded only at the data end */
+.bar-value { color: var(--text-2); font-size: 0.86rem; white-space: nowrap; }
+
+/* Recent weeks: bars, gridlines, the average as a line with a dot */
+.weeks-head { display: flex; flex-direction: column; align-items: flex-end; gap: 0.15rem; margin: -2.6rem 0 1.25rem; }
+.weeks-average { color: var(--text-2); font-size: 0.9rem; }
+.weeks-average strong { margin-right: 0.2rem; color: var(--accent); font-size: 1.75rem; font-weight: 500; }
+.weeks-plot { position: relative; display: flex; height: 150px; border-bottom: 1px solid var(--line); }
+.gridline { position: absolute; z-index: 0; left: 0; right: 0; height: 1px; background: var(--line); }
+.week-slot { flex: 1; min-width: 0; display: flex; justify-content: center; align-items: flex-end; }
+.week-bar { position: relative; z-index: 1; width: min(48px, 60%); height: 0; border-radius: 5px 5px 0 0; background: var(--chart-muted); }   /* in front of the gridlines */
+.week-bar.current { background: var(--accent); }
+.average-line { position: absolute; z-index: 2; height: 2px; background: var(--text); transform: translateY(50%); pointer-events: none; }
+.average-dot {
+  position: absolute;
+  z-index: 2;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--text);
+  box-shadow: 0 0 0 2px var(--surface);
+  transform: translate(50%, 50%);
+}
+.weeks-labels { display: flex; padding-top: 0.65rem; }
+.week-label { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 0.1rem; text-align: center; }
+.week-value { color: var(--text-2); font-size: 0.84rem; }
+.week-dates { color: var(--text-3); font-size: 0.8rem; white-space: nowrap; }
+.week-label.current .week-value { color: var(--text); font-weight: 500; }
+.so-far { color: var(--accent); font-size: 0.76rem; }
+
+/* Longest tasks */
+.task-table { width: 100%; border-collapse: collapse; }
+.task-table th, .task-table td { padding: 0.6rem 0.25rem; text-align: left; border-bottom: 1px solid var(--line); font-size: 0.92rem; }
+.task-table th { color: var(--text-3); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
+.task-table tr:last-child td { border-bottom: none; }
+.task-table td:last-child, .task-table th:last-child { text-align: right; white-space: nowrap; }
+.task-table .dot { margin-right: 0.35rem; }
+.duration { color: var(--text-2); font-variant-numeric: tabular-nums; }   /* a column of numbers: aligned digits */
+
+@media (max-width: 640px) {
+  .stat-row { grid-template-columns: 1fr; }
+  .rings { grid-template-columns: repeat(2, minmax(0, 1fr)); }   /* two rings per row on a phone */
+  .ring-svg { width: 100px; height: 100px; }
+  .bar-row { grid-template-columns: 1fr; gap: 0.35rem; }
+  .task-table th:nth-child(2), .task-table td:nth-child(2) { display: none; }   /* no room for the goal column */
+}

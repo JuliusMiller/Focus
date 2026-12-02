@@ -1,0 +1,3 @@
+# Store text files with LF line endings in the repository, whatever the OS.
+# Git picks the right endings for your system when it checks files out.
+* text=auto
